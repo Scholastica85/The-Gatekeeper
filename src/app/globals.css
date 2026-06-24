@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-pink: #FF2E93;
+  --color-electric-violet: #9D4EDD;
+  --color-obsidian: #0F0A1C;
+  --color-input-bg: #1E1435;
+}
+
+body {
+  background-color: #0F0A1C;
+  color: #e0d6f5;
+}
