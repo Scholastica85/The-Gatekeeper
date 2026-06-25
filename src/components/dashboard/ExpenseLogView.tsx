@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from 'react';
-import type { Expense, FilterPeriod, Category } from '../../types/expense';
+import type { Expense, FilterPeriod } from '../../types/expense';
+import { CATEGORY_COLORS } from '../../types/expense';
 import { filterExpenses } from '../../utils/calculations';
 import { formatCurrency } from '../../utils/formatters';
 
@@ -9,14 +10,6 @@ interface ExpenseLogViewProps {
   expenses: Expense[];
   period: FilterPeriod;
 }
-
-const CATEGORY_COLORS: Record<Category, string> = {
-  Food: '#FF2E93',
-  Transport: '#D946EF',
-  Data: '#9D4EDD',
-  Fun: '#7C3AED',
-  Other: '#6D28D9',
-};
 
 function formatFullDate(dateStr: string): string {
   const date = new Date(dateStr + 'T00:00:00');

@@ -3,8 +3,25 @@ import { NextResponse } from "next/server";
 import { supabase, ensureUsersTable } from "@/lib/db";
 import { loginSchema } from "@/lib/validations";
 import { signToken } from "@/lib/jwt";
+import { checkRateLimit } from "@/lib/rate-limit";
+
+const SALT_ROUNDS = 12;
+const DUMMY_HASH = bcrypt.hashSync("dummy-constant-time-value", SALT_ROUNDS);
 
 export async function POST(request: Request) {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    || request.headers.get("x-real-ip")
+    || "unknown";
+
+  const { allowed, retryAfter } = checkRateLimit(`login:${ip}`, 5, 60_000);
+  if (!allowed) {
+    return NextResponse.json(
+      { error: { _form: [`Too many attempts. Try again in ${retryAfter} seconds.`] } },
+      { status: 429 },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -36,15 +53,15 @@ export async function POST(request: Request) {
       );
     }
 
+    let valid = false;
+
     if (!user) {
-      return NextResponse.json(
-        { error: { _form: ["Invalid email or password"] } },
-        { status: 401 },
-      );
+      await bcrypt.compare(password, DUMMY_HASH);
+    } else {
+      valid = await bcrypt.compare(password, user.password);
     }
 
-    const valid = await bcrypt.compare(password, user.password);
-    if (!valid) {
+    if (!user || !valid) {
       return NextResponse.json(
         { error: { _form: ["Invalid email or password"] } },
         { status: 401 },
@@ -57,7 +74,7 @@ export async function POST(request: Request) {
     const response = NextResponse.redirect(redirectUrl);
     response.cookies.set("session", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: true,
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 7 * 24,

@@ -1,13 +1,6 @@
 import type { Expense, FilterPeriod, DailyTotal, CategoryTotal, Category } from '../types/expense';
+import { CATEGORY_COLORS } from '../types/expense';
 import { toISODate } from './formatters';
-
-const CATEGORY_COLORS: Record<Category, string> = {
-  Food: '#FF2E93',
-  Transport: '#D946EF',
-  Data: '#9D4EDD',
-  Fun: '#7C3AED',
-  Other: '#6D28D9',
-};
 
 function getMonday(date: Date): Date {
   const d = new Date(date);
@@ -130,35 +123,6 @@ export function calculateHighestSpend(
   if (filtered.length === 0) return null;
   const result = filtered.reduce((max, e) => (e.amount > max.amount ? e : max), filtered[0]!);
   return { amount: result.amount, merchant: result.merchant };
-}
-
-function generateRolling7Days(): string[] {
-  const today = new Date();
-  return Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(today);
-    d.setDate(today.getDate() - 6 + i);
-    return toISODate(d);
-  });
-}
-
-export function calculateLast7Days(expenses: Expense[]): DailyTotal[] {
-  const dates = generateRolling7Days();
-  const start = dates[0]!;
-  const end = dates[6]!;
-
-  const dateTotals = new Map<string, number>();
-  for (const e of expenses) {
-    if (e.date >= start && e.date <= end) {
-      dateTotals.set(e.date, (dateTotals.get(e.date) ?? 0) + e.amount);
-    }
-  }
-
-  return dates.map(date => {
-    const amount = dateTotals.get(date) ?? 0;
-    const d = new Date(date + 'T00:00:00');
-    const label = new Intl.DateTimeFormat('en-US', { weekday: 'short' }).format(d);
-    return { date, label, amount };
-  });
 }
 
 export function calculateTodayTotal(expenses: Expense[]): number {

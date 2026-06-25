@@ -2,11 +2,24 @@ import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 import { supabase, ensureUsersTable } from "@/lib/db";
 import { signupSchema } from "@/lib/validations";
-import { signToken } from "@/lib/jwt";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 const SALT_ROUNDS = 12;
 
 export async function POST(request: Request) {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    || request.headers.get("x-real-ip")
+    || "unknown";
+
+  const { allowed, retryAfter } = checkRateLimit(`signup:${ip}`, 3, 60_000);
+  if (!allowed) {
+    return NextResponse.json(
+      { error: { _form: [`Too many signup attempts. Try again in ${retryAfter} seconds.`] } },
+      { status: 429 },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -31,10 +44,7 @@ export async function POST(request: Request) {
       .maybeSingle();
 
     if (existing) {
-      return NextResponse.json(
-        { error: { email: ["An account with this email already exists"] } },
-        { status: 409 },
-      );
+      return NextResponse.redirect(new URL("/login", request.url));
     }
 
     const hashed = await bcrypt.hash(password, SALT_ROUNDS);

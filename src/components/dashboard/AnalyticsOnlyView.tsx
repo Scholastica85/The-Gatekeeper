@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useMemo } from 'react';
-import type { Expense, CategoryTotal, DailyTotal, Category } from '../../types/expense';
+import type { Expense, DailyTotal, Category } from '../../types/expense';
+import { CATEGORY_COLORS } from '../../types/expense';
+import { calculateCategoryTotals } from '../../utils/calculations';
 import DonutChart from './DonutChart';
 import BarChart from './BarChart';
 import { toISODate } from '../../utils/formatters';
@@ -11,14 +13,6 @@ type FilterMode = 'all' | 'day' | 'month' | 'year';
 interface AnalyticsOnlyViewProps {
   expenses: Expense[];
 }
-
-const CATEGORY_COLORS: Record<Category, string> = {
-  Food: '#FF2E93',
-  Transport: '#D946EF',
-  Data: '#9D4EDD',
-  Fun: '#7C3AED',
-  Other: '#6D28D9',
-};
 
 const CATEGORIES: Category[] = ['Food', 'Transport', 'Data', 'Fun', 'Other'];
 
@@ -46,20 +40,6 @@ function formatMonthYear(dateStr: string): string {
 
 function getDaysInMonth(year: number, month: number): number {
   return new Date(year, month, 0).getDate();
-}
-
-function computeCategoryTotals(expenses: Expense[]): CategoryTotal[] {
-  const total = expenses.reduce((s, e) => s + e.amount, 0);
-  const map = new Map<Category, number>();
-  for (const e of expenses) {
-    map.set(e.category, (map.get(e.category) ?? 0) + e.amount);
-  }
-  return CATEGORIES.map(cat => ({
-    category: cat,
-    total: map.get(cat) ?? 0,
-    percentage: total > 0 ? ((map.get(cat) ?? 0) / total) * 100 : 0,
-    color: CATEGORY_COLORS[cat],
-  }));
 }
 
 function computeDailyTotalsAll(expenses: Expense[]): DailyTotal[] {
@@ -138,7 +118,7 @@ export default function AnalyticsOnlyView({ expenses }: AnalyticsOnlyViewProps) 
   }, [expenses, filterMode, selectedValue]);
 
   const categoryTotals = useMemo(
-    () => computeCategoryTotals(filteredExpenses),
+    () => calculateCategoryTotals(filteredExpenses, 'all-time'),
     [filteredExpenses],
   );
 
