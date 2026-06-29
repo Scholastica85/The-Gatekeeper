@@ -52,22 +52,22 @@ const TIERS = [
 
 export default function PricingSection() {
   return (
-    <section className="relative z-10 px-6 md:px-12 lg:px-20 py-14 md:py-20">
+    <section className="relative z-10 px-4 py-12 sm:px-6 md:px-12 lg:px-20 md:py-20">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900 mb-4">
+        <div className="text-center mb-8 sm:mb-10">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900 mb-3 sm:mb-4">
             Simple Pricing
           </h2>
-          <p className="text-gray-500 text-base md:text-lg max-w-lg mx-auto">
+          <p className="text-gray-500 text-sm sm:text-base md:text-lg max-w-lg mx-auto px-2 sm:px-0">
             Start for free. Upgrade when you need more.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
           {TIERS.map((tier) => (
             <div
               key={tier.name}
-              className={`bg-white border rounded-2xl p-8 flex flex-col ${
+              className={`bg-white border rounded-2xl p-6 sm:p-8 flex flex-col ${
                 tier.highlighted
                   ? "border-2 border-cyber-pink/40 shadow-lg shadow-cyber-pink/10 relative"
                   : "border-gray-200 shadow-sm hover:shadow-md"

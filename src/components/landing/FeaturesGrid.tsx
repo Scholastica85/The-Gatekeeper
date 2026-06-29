@@ -66,22 +66,22 @@ const FEATURES: {
 
 export default function FeaturesGrid() {
   return (
-    <section className="relative z-10 px-6 md:px-12 lg:px-20 py-14 md:py-20">
+    <section className="relative z-10 px-4 py-12 sm:px-6 md:px-12 lg:px-20 md:py-20">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900 mb-4">
+        <div className="text-center mb-8 sm:mb-10">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900 mb-3 sm:mb-4">
             Everything You Need
           </h2>
-          <p className="text-gray-500 text-base md:text-lg max-w-lg mx-auto">
+          <p className="text-gray-500 text-sm sm:text-base md:text-lg max-w-lg mx-auto px-2 sm:px-0">
             Powerful tools to manage, analyze, and optimize your personal finances.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {FEATURES.map((feature) => (
             <div
               key={feature.title}
-              className="bg-white border border-gray-200 rounded-2xl p-6 hover:border-cyber-pink/30 hover:shadow-lg hover:shadow-cyber-pink/5 transition-all duration-300 group"
+              className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 hover:border-cyber-pink/30 hover:shadow-lg hover:shadow-cyber-pink/5 transition-all duration-300 group"
             >
               <div className="w-10 h-10 rounded-xl bg-cyber-pink/10 flex items-center justify-center mb-4 group-hover:bg-cyber-pink/20 transition-colors">
                 <svg className={`w-5 h-5 ${feature.iconClass}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

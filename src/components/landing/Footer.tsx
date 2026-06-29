@@ -3,8 +3,8 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="relative z-10 bg-[#0F0A1C] shadow-2xl shadow-black/20">
-      <div className="max-w-6xl mx-auto py-12 md:py-16 px-6 md:px-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div className="max-w-6xl mx-auto py-10 md:py-16 px-4 sm:px-6 md:px-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-cyber-pink to-electric-violet flex items-center justify-center">

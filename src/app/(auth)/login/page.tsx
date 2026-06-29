@@ -50,7 +50,7 @@ export default function LoginPage() {
     <AuthCard title="Welcome back" subtitle="Sign in to your account">
       <form
         onSubmit={handleSubmit}
-        className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 space-y-5 shadow-sm"
+        className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 md:p-8 space-y-4 sm:space-y-5 shadow-sm"
         noValidate
       >
         <FormField label="Email" name="email" type="email" placeholder="you@example.com" errors={errors ?? undefined} />
@@ -63,7 +63,7 @@ export default function LoginPage() {
         )}
       </form>
 
-      <p className="text-center text-sm text-gray-500 mt-6">
+      <p className="text-center text-xs sm:text-sm text-gray-500 mt-4 sm:mt-6">
         Don&apos;t have an account?{" "}
         <Link href="/signup" className="text-cyber-pink hover:text-cyber-pink/70 font-medium transition-colors duration-200">
           Create one
